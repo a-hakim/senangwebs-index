@@ -10,13 +10,14 @@ package: senangwebs-index
 ## Quick Reference
 
 - **Purpose**: Transform JSON into searchable, paginated HTML views
-- **Entry**: `dist/swi.js`
+- **Entry**: `src/js/swi.js` → `dist/swi.js` (main), `dist/swi.css`
+- **Global**: `SWI` (alias `SenangWebsIndex`)
 - **Dependencies**: none
-- **Scripts**: `npm run build`, `npm run dev`, `npm test`, `npm run verify:package`
+- **Scripts**: `npm run build`, `npm run dev`, `npm test`, `npm run prepack`, `npm run verify:package`
 
 ## Workflow
 
-Start in `C:\wamp64\www\sw-libraries\senangwebs-index`. Read `README.md`, `package.json`, and touched source files. Match existing patterns, CSS prefix `swi-`.
+Work from the repository root. Read `README.md`, `package.json`, and the source files you will touch before editing. Match existing patterns and the `swi-` CSS prefix.
 
 ## HTML Data Attributes
 
@@ -40,6 +41,7 @@ const index = new SWI({
   itemTemplate
 })
 
+index.ready                // promise that settles when initialization finishes
 index.search(term, keys)   // keys: string, comma-separated string, or array
 index.goToPage(n)          // navigate to page
 index.render()             // re-render current view
@@ -65,7 +67,6 @@ index.showError(message)   // show error state
 - Debounce must not delay initial render
 - Normalize search keys through `_normalizeSearchKeys()` so declarative and programmatic APIs stay consistent
 - Test with large datasets for pagination performance
-- Ask before running unit tests unless this session already authorizes them
 - Prefer `Element` templates with `textContent` for untrusted data; HTML strings are trusted markup
 - Preserve `prepack` and committed lockfile/distribution consistency
 
@@ -73,7 +74,8 @@ index.showError(message)   // show error state
 
 ```bash
 npm run build
-# Requires explicit unit-test authorization
-npm test
 npm run verify:package
+npm test          # runs the build, then the node --test unit tests
 ```
+
+Ask the user before running any unit tests, including scripts that run them, unless they have already allowed it in this session.
